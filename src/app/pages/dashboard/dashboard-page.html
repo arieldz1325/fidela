@@ -9,6 +9,9 @@
       <button type="button" [class.active]="tab() === 'team'" (click)="showTeam()">
         <fidela-icon name="users" [size]="16" /> Team
       </button>
+      <button type="button" [class.active]="tab() === 'website'" (click)="tab.set('website')">
+        <fidela-icon name="globe" [size]="16" /> Website
+      </button>
     }
   </nav>
 
@@ -154,6 +157,14 @@
         </table>
       }
     </section>
+  } @else if (tab() === 'website') {
+    <div class="page-head">
+      <div>
+        <h1>Website profiles</h1>
+        <p>Certified translators shown on the home page. Publish only with their consent.</p>
+      </div>
+    </div>
+    <fidela-translator-profiles-panel />
   } @else {
     <div class="page-head">
       <div>

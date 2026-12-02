@@ -5,9 +5,10 @@ import { DocumentStatus, DocumentSummary, Role, STATUS_LABELS, User, apiErrorMes
 import { AuthService } from '../../core/auth.service';
 import { DocumentsApi } from '../../core/documents.api';
 import { Icon, IconName } from '../../shared/icon';
+import { TranslatorProfilesPanel } from './translator-profiles-panel';
 
 type Filter = 'todo' | 'in_review' | 'approved' | 'attention' | 'all';
-type Tab = 'documents' | 'team';
+type Tab = 'documents' | 'team' | 'website';
 
 const FILTERS: { id: Filter; label: string; statuses: DocumentStatus[] | null }[] = [
   { id: 'todo', label: 'To do', statuses: ['ready', 'uploaded', 'processing'] },
@@ -21,7 +22,7 @@ const POLL_MS = 5000;
 
 @Component({
   selector: 'fidela-dashboard-page',
-  imports: [RouterLink, DatePipe, Icon],
+  imports: [RouterLink, DatePipe, Icon, TranslatorProfilesPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.scss',

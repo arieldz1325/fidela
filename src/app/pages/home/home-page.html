@@ -249,11 +249,37 @@
     </div>
   </section>
 
+  <!-- ============ Pricing ============ -->
+  <section class="section" id="pricing">
+    <div class="section-inner">
+      <span class="kicker">Pricing</span>
+      <h2>Clear prices, no surprises</h2>
+      <fidela-pricing-section />
+    </div>
+  </section>
+
+  <!-- ============ Translator ============ -->
+  <section class="section muted" id="translator">
+    <div class="section-inner">
+      <span class="kicker">Your translator</span>
+      <h2>A real, certified professional behind every page</h2>
+      <fidela-translator-section [preview]="preview() === 'translator'" />
+    </div>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section class="section">
     <div class="section-inner narrow">
       <span class="kicker">Questions</span>
       <h2>Good to know</h2>
+      <details>
+        <summary>How much does it cost and how long does it take?</summary>
+        <p>
+          {{ '$' + pricing.perPage }} CAD per page of the original, delivered in {{ pricing.standardTurnaround }}.
+          Need it faster? Express delivery in {{ pricing.expressTurnaround }} is {{ '$' + pricing.expressFee }} CAD more per order.
+          We confirm the final quote by email before starting.
+        </p>
+      </details>
       <details>
         <summary>Who translates my documents?</summary>
         <p>A certified translator. Every translation is reviewed and certified by a person before it’s delivered.</p>
@@ -272,6 +298,9 @@
       </details>
     </div>
   </section>
+
+  <!-- ============ For translators ============ -->
+  <fidela-join-section id="translators" />
 </main>
 
 <footer>

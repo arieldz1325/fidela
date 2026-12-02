@@ -87,6 +87,22 @@ export interface NewUser {
   role: Role;
 }
 
+export interface TranslatorProfileInput {
+  full_name: string;
+  title: string;
+  association: string;
+  member_number: string;
+  languages: string[];
+  bio: string;
+  published: boolean;
+}
+
+export interface TranslatorProfile extends TranslatorProfileInput {
+  id: number;
+  /** Inline data URL (JPEG), or null without a photo. */
+  photo_url: string | null;
+}
+
 /** Wording shown to clients and staff for each status. */
 export const STATUS_LABELS: Record<DocumentStatus, string> = {
   uploaded: 'Received',

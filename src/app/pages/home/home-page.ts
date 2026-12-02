@@ -1,11 +1,15 @@
 import { HttpEventType } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { UploadResponse, apiErrorMessage } from '../../core/api.models';
 import { DocumentsApi } from '../../core/documents.api';
 import { Icon } from '../../shared/icon';
 import { SiteHeader } from '../../shared/site-header';
+import { JoinSection } from './join-section';
+import { PricingSection } from './pricing-section';
+import { PRICING } from './site-content';
+import { TranslatorSection } from './translator-section';
 
 const MAX_FILES = 10;
 const MAX_FILE_MB = 20;
@@ -21,13 +25,17 @@ interface SelectedFile {
 
 @Component({
   selector: 'fidela-home-page',
-  imports: [RouterLink, Icon, SiteHeader],
+  imports: [RouterLink, Icon, SiteHeader, PricingSection, TranslatorSection, JoinSection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
 export class HomePage {
   private readonly api = inject(DocumentsApi);
+
+  /** Query param, bound by the router (withComponentInputBinding). */
+  readonly preview = input<string>();
+  protected readonly pricing = PRICING;
 
   protected readonly accept = ACCEPTED.join(',');
   protected readonly maxFiles = MAX_FILES;

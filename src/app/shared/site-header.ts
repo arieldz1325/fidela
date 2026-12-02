@@ -16,7 +16,8 @@ import { Icon } from './icon';
 
       <nav>
         <a routerLink="/" fragment="how">How it works</a>
-        <a routerLink="/" fragment="documents">Documents</a>
+        <a routerLink="/" fragment="pricing">Pricing</a>
+        <a routerLink="/" fragment="translators">For translators</a>
         <a routerLink="/track">Track an order</a>
       </nav>
 

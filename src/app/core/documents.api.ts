@@ -2,7 +2,8 @@ import { HttpClient, HttpEvent, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
-  API_URL, DocumentStatus, DocumentSummary, DraftResponse, NewUser, TrackResponse, UploadResponse, User, VersionInfo,
+  API_URL, DocumentStatus, DocumentSummary, DraftResponse, NewUser, TrackResponse, TranslatorProfile, TranslatorProfileInput,
+  UploadResponse, User, VersionInfo,
 } from './api.models';
 
 export interface UploadRequest {
@@ -40,6 +41,10 @@ export class DocumentsApi {
   track(reference: string, email: string): Promise<TrackResponse> {
     const params = new HttpParams().set('email', email);
     return firstValueFrom(this.http.get<TrackResponse>(`${API_URL}/uploads/${encodeURIComponent(reference)}`, { params }));
+  }
+
+  publishedTranslators(): Promise<TranslatorProfile[]> {
+    return firstValueFrom(this.http.get<TranslatorProfile[]>(`${API_URL}/public/translators`));
   }
 
   myDocuments(): Promise<TrackResponse[]> {
@@ -90,5 +95,27 @@ export class DocumentsApi {
 
   createUser(user: NewUser): Promise<User> {
     return firstValueFrom(this.http.post<User>(`${API_URL}/users`, user));
+  }
+
+  translatorProfiles(): Promise<TranslatorProfile[]> {
+    return firstValueFrom(this.http.get<TranslatorProfile[]>(`${API_URL}/translator-profiles`));
+  }
+
+  createTranslatorProfile(profile: TranslatorProfileInput): Promise<TranslatorProfile> {
+    return firstValueFrom(this.http.post<TranslatorProfile>(`${API_URL}/translator-profiles`, profile));
+  }
+
+  updateTranslatorProfile(id: number, profile: TranslatorProfileInput): Promise<TranslatorProfile> {
+    return firstValueFrom(this.http.put<TranslatorProfile>(`${API_URL}/translator-profiles/${id}`, profile));
+  }
+
+  uploadTranslatorPhoto(id: number, photo: File): Promise<TranslatorProfile> {
+    const form = new FormData();
+    form.append('photo', photo, photo.name);
+    return firstValueFrom(this.http.put<TranslatorProfile>(`${API_URL}/translator-profiles/${id}/photo`, form));
+  }
+
+  deleteTranslatorProfile(id: number): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`${API_URL}/translator-profiles/${id}`));
   }
 }
